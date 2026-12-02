@@ -1,0 +1,38 @@
+[
+  {
+    "id": "portal",
+    "name": "Portal",
+    "description": "arkandia.com.br",
+    "url": "https://arkandia.com.br/",
+    "expect": [200]
+  },
+  {
+    "id": "arkandia-id",
+    "name": "Arkandia ID",
+    "description": "Login e cadastro",
+    "url": "https://auth.arkandia.com.br/realms/arkandia/.well-known/openid-configuration",
+    "expect": [200],
+    "contains": "\"issuer\""
+  },
+  {
+    "id": "central",
+    "name": "Central de Contas",
+    "description": "account.arkandia.com.br",
+    "url": "https://account.arkandia.com.br/",
+    "expect": [200, 302, 303, 307]
+  },
+  {
+    "id": "pay",
+    "name": "Arkandia Pay",
+    "description": "Pagamentos",
+    "url": "https://pay.arkandia.com.br/",
+    "expect": [200]
+  },
+  {
+    "id": "api",
+    "name": "API",
+    "description": "Integração com os jogos",
+    "url": "https://api.arkandia.com.br/health/ready",
+    "expect": [200]
+  }
+]

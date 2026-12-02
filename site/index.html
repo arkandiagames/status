@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#05060b" />
+    <meta name="description" content="Disponibilidade dos serviços da Arkandia Games, verificada de fora a cada 5 minutos." />
+    <title>Status · Arkandia Games</title>
+    <style>
+      :root {
+        --ink-950: #05060b;
+        --ink-900: #0a0c14;
+        --fg: #f4f4f6;
+        --muted: #b8b8c2;
+        --subtle: #9c9ca8;
+        --hairline: rgba(255, 255, 255, 0.09);
+        --hairline-strong: rgba(255, 255, 255, 0.16);
+        --ok: #34d17c;
+        --warn: #f5b942;
+        --bad: #ff5a52;
+        --none: rgba(255, 255, 255, 0.1);
+        --gutter: clamp(1.25rem, 4.5vw, 5rem);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background:
+          radial-gradient(56rem 30rem at 10% 0%, rgba(110, 86, 255, 0.14), transparent 70%),
+          radial-gradient(48rem 26rem at 95% 100%, rgba(229, 0, 10, 0.08), transparent 70%),
+          var(--ink-950);
+        color: var(--fg);
+        font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      a { color: var(--fg); text-underline-offset: 0.2em; }
+      a:focus-visible, button:focus-visible { outline: 2px solid #e5000a; outline-offset: 3px; }
+      header, main, footer { width: min(100% - 2 * var(--gutter), 60rem); margin-inline: auto; }
+      header { display: flex; align-items: center; gap: 1rem; padding-block: 1.5rem; }
+      header img { height: 2.25rem; width: auto; }
+      header span {
+        padding-inline-start: 1rem;
+        border-inline-start: 1px solid var(--hairline-strong);
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .kicker { margin: 3rem 0 0.5rem; color: var(--muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; }
+      .summary { margin: 1rem 0 2.5rem; color: var(--muted); }
+      .overall { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--fg); font-weight: 600; }
+      .dot { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--subtle); }
+      .dot.up { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+      .dot.down { background: var(--bad); box-shadow: 0 0 10px var(--bad); }
+      ul.services { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hairline-strong); }
+      .service { padding-block: 1.25rem; border-bottom: 1px solid var(--hairline); }
+      .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
+      .name { font-size: 1.125rem; font-weight: 700; }
+      .desc { color: var(--subtle); font-size: 0.875rem; }
+      .state { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+      .bars { display: grid; grid-template-columns: repeat(90, minmax(0, 1fr)); gap: 2px; height: 2rem; margin-top: 0.75rem; }
+      .bar { border-radius: 2px; background: var(--none); }
+      .bar.ok { background: var(--ok); opacity: 0.85; }
+      .bar.warn { background: var(--warn); }
+      .bar.bad { background: var(--bad); }
+      .scale { display: flex; justify-content: space-between; margin-top: 0.35rem; color: var(--subtle); font-size: 0.75rem; }
+      footer { padding-block: 2.5rem 3rem; color: var(--subtle); font-size: 0.875rem; }
+      .error { color: var(--bad); }
+      .short { display: none; }
+      @media (max-width: 40rem) {
+        .bars { grid-template-columns: repeat(45, minmax(0, 1fr)); }
+        .bar:nth-child(-n + 45) { display: none; }
+        .short { display: inline; }
+        .long { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="logo.svg" alt="Arkandia Games" width="147" height="42" />
+      <span>Status</span>
+    </header>
+    <main>
+      <p class="kicker">Serviços da Arkandia</p>
+      <h1>Status</h1>
+      <p class="summary"><span class="overall" id="overall"><span class="dot"></span> Carregando…</span><br /><span id="updated"></span></p>
+      <ul class="services" id="services" aria-live="polite"></ul>
+    </main>
+    <footer>
+      Verificado de fora da nossa infraestrutura a cada 5 minutos. Cada barra é um dia (UTC): verde sem falhas, amarelo
+      com falhas pontuais, vermelho com indisponibilidade. Incidentes ficam registrados em
+      <a href="https://github.com/arkandiagames/status/issues?q=label%3Aincidente">issues com o rótulo incidente</a>.
+    </footer>
+    <script>
+      // Publicada: os dados vêm do repositório (atualizados a cada verificação). Local: do clone (../data).
+      const DATA = location.hostname.endsWith('github.io') || location.hostname.endsWith('arkandia.com.br')
+        ? 'https://raw.githubusercontent.com/arkandiagames/status/main/data/status.json'
+        : '../data/status.json';
+      const pct = (n) => `${n.toFixed(n >= 99.995 || n === 0 ? 0 : 2).replace('.', ',')}%`;
+
+      function el(tag, attrs = {}, ...children) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k === 'class') node.className = v;
+          else node.setAttribute(k, v);
+        }
+        node.append(...children);
+        return node;
+      }
+
+      function ago(iso) {
+        const minutes = Math.round((Date.now() - new Date(iso)) / 60000);
+        if (minutes < 1) return 'agora há pouco';
+        if (minutes < 60) return `há ${minutes} min`;
+        return `há ${Math.round(minutes / 60)} h`;
+      }
+
+      function render(data) {
+        const list = document.getElementById('services');
+        list.replaceChildren();
+        const down = data.services.filter((s) => !s.up);
+        const overall = document.getElementById('overall');
+        overall.replaceChildren(
+          el('span', { class: `dot ${down.length ? 'down' : 'up'}` }),
+          down.length ? `Instabilidade: ${down.map((s) => s.name).join(', ')}` : 'Todos os serviços funcionando',
+        );
+        document.getElementById('updated').textContent = `Última verificação ${ago(data.updatedAt)}.`;
+
+        const today = new Date(data.updatedAt);
+        for (const s of data.services) {
+          const byDay = new Map(s.days.map((d) => [d.d, d]));
+          const bars = el('div', { class: 'bars', role: 'img', 'aria-label': `Disponibilidade de ${s.name} nos últimos 90 dias` });
+          let checks = 0;
+          let fails = 0;
+          for (let i = 89; i >= 0; i--) {
+            const day = new Date(today.getTime() - i * 86400000).toISOString().slice(0, 10);
+            const d = byDay.get(day);
+            let cls = 'bar';
+            let title = `${day}: sem dados`;
+            if (d) {
+              checks += d.n;
+              fails += d.f;
+              const up = (100 * (d.n - d.f)) / d.n;
+              cls += d.f === 0 ? ' ok' : up >= 98 ? ' warn' : ' bad';
+              title = `${day}: ${pct(up)} (${d.f} de ${d.n} verificações com falha)`;
+            }
+            bars.append(el('span', { class: cls, title }));
+          }
+          const covered = bars.querySelectorAll('.bar:not([class="bar"])').length;
+          const period = covered >= 90 ? 'em 90 dias' : covered === 1 ? 'hoje' : `em ${covered} dias`;
+          const uptime = checks ? `${pct((100 * (checks - fails)) / checks)} ${period}` : 'sem histórico ainda';
+          list.append(
+            el(
+              'li',
+              { class: 'service' },
+              el('div', { class: 'row' },
+                el('span', {}, el('span', { class: 'name' }, s.name), ' ', el('span', { class: 'desc' }, `· ${s.description}`)),
+                el('span', { class: 'state' }, el('span', { class: `dot ${s.up ? 'up' : 'down'}` }), s.up ? `Funcionando · ${uptime}` : `Fora do ar desde ${ago(s.since)}`),
+              ),
+              bars,
+              el('div', { class: 'scale', 'aria-hidden': 'true' }, el('span', {}, el('span', { class: 'long' }, '90 dias'), el('span', { class: 'short' }, '45 dias')), el('span', {}, 'hoje')),
+            ),
+          );
+        }
+      }
+
+      async function load() {
+        try {
+          const res = await fetch(`${DATA}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(String(res.status));
+          render(await res.json());
+        } catch {
+          document.getElementById('overall').replaceChildren(el('span', { class: 'error' }, 'Não foi possível carregar o status agora.'));
+        }
+      }
+      load();
+      setInterval(load, 60000);
+    </script>
+  </body>
+</html>

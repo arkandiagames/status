@@ -1,0 +1,23 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+    paths: [scripts/**, services.json, .github/workflows/test.yml]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test "scripts/*.test.mjs"
+      - name: services.json válido
+        run: node -e "const s=require('./services.json'); for (const x of s) { if (!/^https:\/\//.test(x.url) || !x.id || !x.name || !Array.isArray(x.expect)) throw new Error(JSON.stringify(x)); } console.log(s.length, 'serviços')"
