@@ -1,5 +1,6 @@
-# Verificação externa a cada 5 min (o GitHub pode atrasar agendamentos em horário de pico). Grava data/status.json,
-# abre e fecha issues "incidente" e avisa no Discord se o segredo DISCORD_WEBHOOK_URL existir.
+# Verificação externa a cada 5 min (o GitHub pode atrasar agendamentos em horário de pico; em repositório novo, o
+# primeiro agendamento só vale depois de um commit no próprio arquivo). Grava data/status.json, abre e fecha issues
+# "incidente" e avisa no Discord se o segredo DISCORD_WEBHOOK_URL existir.
 name: Verificação
 
 on:
