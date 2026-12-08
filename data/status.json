@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T22:23:21.070Z",
+ "updatedAt": "2026-12-08T07:50:19.765Z",
  "services": [
   {
    "id": "portal",
@@ -7,9 +7,9 @@
    "description": "arkandia.com.br",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-07T22:23:21.070Z",
+   "lastCheck": "2026-12-08T07:50:19.765Z",
    "status": 200,
-   "ms": 2040,
+   "ms": 2042,
    "error": null,
    "issue": null,
    "days": [
@@ -42,6 +42,12 @@
      "n": 3,
      "f": 0,
      "ms": 4957
+    },
+    {
+     "d": "2026-12-08",
+     "n": 1,
+     "f": 0,
+     "ms": 2042
     }
    ]
   },
@@ -51,9 +57,9 @@
    "description": "Login e cadastro",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-07T22:23:21.070Z",
+   "lastCheck": "2026-12-08T07:50:19.765Z",
    "status": 200,
-   "ms": 1969,
+   "ms": 2039,
    "error": null,
    "issue": null,
    "days": [
@@ -86,6 +92,12 @@
      "n": 3,
      "f": 0,
      "ms": 5542
+    },
+    {
+     "d": "2026-12-08",
+     "n": 1,
+     "f": 0,
+     "ms": 2039
     }
    ]
   },
@@ -95,9 +107,9 @@
    "description": "account.arkandia.com.br",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-07T22:23:21.070Z",
+   "lastCheck": "2026-12-08T07:50:19.765Z",
    "status": 307,
-   "ms": 1987,
+   "ms": 2006,
    "error": null,
    "issue": null,
    "days": [
@@ -130,6 +142,12 @@
      "n": 3,
      "f": 0,
      "ms": 5807
+    },
+    {
+     "d": "2026-12-08",
+     "n": 1,
+     "f": 0,
+     "ms": 2006
     }
    ]
   },
@@ -139,9 +157,9 @@
    "description": "Pagamentos",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-07T22:23:21.070Z",
+   "lastCheck": "2026-12-08T07:50:19.765Z",
    "status": 200,
-   "ms": 2052,
+   "ms": 2043,
    "error": null,
    "issue": null,
    "days": [
@@ -174,6 +192,12 @@
      "n": 3,
      "f": 0,
      "ms": 6034
+    },
+    {
+     "d": "2026-12-08",
+     "n": 1,
+     "f": 0,
+     "ms": 2043
     }
    ]
   },
@@ -183,9 +207,9 @@
    "description": "Integração com os jogos",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-07T22:23:21.070Z",
+   "lastCheck": "2026-12-08T07:50:19.765Z",
    "status": 200,
-   "ms": 2009,
+   "ms": 1969,
    "error": null,
    "issue": null,
    "days": [
@@ -218,6 +242,12 @@
      "n": 3,
      "f": 0,
      "ms": 5968
+    },
+    {
+     "d": "2026-12-08",
+     "n": 1,
+     "f": 0,
+     "ms": 1969
     }
    ]
   }
