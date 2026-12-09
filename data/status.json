@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T04:41:02.340Z",
+ "updatedAt": "2026-12-09T18:30:47.523Z",
  "services": [
   {
    "id": "portal",
@@ -7,9 +7,9 @@
    "description": "arkandia.com.br",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-09T04:41:02.340Z",
+   "lastCheck": "2026-12-09T18:30:47.523Z",
    "status": 200,
-   "ms": 2051,
+   "ms": 1991,
    "error": null,
    "issue": null,
    "days": [
@@ -51,9 +51,9 @@
     },
     {
      "d": "2026-12-09",
-     "n": 1,
+     "n": 2,
      "f": 0,
-     "ms": 2051
+     "ms": 4042
     }
    ]
   },
@@ -63,9 +63,9 @@
    "description": "Login e cadastro",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-09T04:41:02.340Z",
+   "lastCheck": "2026-12-09T18:30:47.523Z",
    "status": 200,
-   "ms": 1862,
+   "ms": 1995,
    "error": null,
    "issue": null,
    "days": [
@@ -107,9 +107,9 @@
     },
     {
      "d": "2026-12-09",
-     "n": 1,
+     "n": 2,
      "f": 0,
-     "ms": 1862
+     "ms": 3857
     }
    ]
   },
@@ -119,9 +119,9 @@
    "description": "account.arkandia.com.br",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-09T04:41:02.340Z",
+   "lastCheck": "2026-12-09T18:30:47.523Z",
    "status": 307,
-   "ms": 2032,
+   "ms": 1899,
    "error": null,
    "issue": null,
    "days": [
@@ -163,9 +163,9 @@
     },
     {
      "d": "2026-12-09",
-     "n": 1,
+     "n": 2,
      "f": 0,
-     "ms": 2032
+     "ms": 3931
     }
    ]
   },
@@ -175,9 +175,9 @@
    "description": "Pagamentos",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-09T04:41:02.340Z",
+   "lastCheck": "2026-12-09T18:30:47.523Z",
    "status": 200,
-   "ms": 2075,
+   "ms": 2170,
    "error": null,
    "issue": null,
    "days": [
@@ -219,9 +219,9 @@
     },
     {
      "d": "2026-12-09",
-     "n": 1,
+     "n": 2,
      "f": 0,
-     "ms": 2075
+     "ms": 4245
     }
    ]
   },
@@ -231,9 +231,9 @@
    "description": "Integração com os jogos",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-09T04:41:02.340Z",
+   "lastCheck": "2026-12-09T18:30:47.523Z",
    "status": 200,
-   "ms": 2135,
+   "ms": 2122,
    "error": null,
    "issue": null,
    "days": [
@@ -275,9 +275,9 @@
     },
     {
      "d": "2026-12-09",
-     "n": 1,
+     "n": 2,
      "f": 0,
-     "ms": 2135
+     "ms": 4257
     }
    ]
   }
