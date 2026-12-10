@@ -34,5 +34,13 @@
     "description": "Integração com os jogos",
     "url": "https://api.arkandia.com.br/health/ready",
     "expect": [200]
+  },
+  {
+    "id": "tales-of-ernas",
+    "name": "Tales of Ernas",
+    "description": "toe.arkandia.com.br",
+    "url": "https://toe.arkandia.com.br/api/health/canary",
+    "expect": [200],
+    "contains": "\"ok\":true"
   }
 ]
