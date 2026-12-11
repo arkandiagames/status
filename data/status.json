@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T07:54:12.356Z",
+ "updatedAt": "2026-12-11T01:17:00.965Z",
  "services": [
   {
    "id": "portal",
@@ -7,9 +7,9 @@
    "description": "arkandia.com.br",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-10T07:54:12.356Z",
+   "lastCheck": "2026-12-11T01:17:00.965Z",
    "status": 200,
-   "ms": 1798,
+   "ms": 2184,
    "error": null,
    "issue": null,
    "days": [
@@ -60,6 +60,12 @@
      "n": 1,
      "f": 0,
      "ms": 1798
+    },
+    {
+     "d": "2026-12-11",
+     "n": 1,
+     "f": 0,
+     "ms": 2184
     }
    ]
   },
@@ -69,9 +75,9 @@
    "description": "Login e cadastro",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-10T07:54:12.356Z",
+   "lastCheck": "2026-12-11T01:17:00.965Z",
    "status": 200,
-   "ms": 1773,
+   "ms": 2062,
    "error": null,
    "issue": null,
    "days": [
@@ -122,6 +128,12 @@
      "n": 1,
      "f": 0,
      "ms": 1773
+    },
+    {
+     "d": "2026-12-11",
+     "n": 1,
+     "f": 0,
+     "ms": 2062
     }
    ]
   },
@@ -131,9 +143,9 @@
    "description": "account.arkandia.com.br",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-10T07:54:12.356Z",
+   "lastCheck": "2026-12-11T01:17:00.965Z",
    "status": 307,
-   "ms": 1819,
+   "ms": 2172,
    "error": null,
    "issue": null,
    "days": [
@@ -184,6 +196,12 @@
      "n": 1,
      "f": 0,
      "ms": 1819
+    },
+    {
+     "d": "2026-12-11",
+     "n": 1,
+     "f": 0,
+     "ms": 2172
     }
    ]
   },
@@ -193,9 +211,9 @@
    "description": "Pagamentos",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-10T07:54:12.356Z",
+   "lastCheck": "2026-12-11T01:17:00.965Z",
    "status": 200,
-   "ms": 1943,
+   "ms": 2058,
    "error": null,
    "issue": null,
    "days": [
@@ -246,6 +264,12 @@
      "n": 1,
      "f": 0,
      "ms": 1943
+    },
+    {
+     "d": "2026-12-11",
+     "n": 1,
+     "f": 0,
+     "ms": 2058
     }
    ]
   },
@@ -255,9 +279,9 @@
    "description": "Integração com os jogos",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-10T07:54:12.356Z",
+   "lastCheck": "2026-12-11T01:17:00.965Z",
    "status": 200,
-   "ms": 1854,
+   "ms": 2119,
    "error": null,
    "issue": null,
    "days": [
@@ -308,6 +332,32 @@
      "n": 1,
      "f": 0,
      "ms": 1854
+    },
+    {
+     "d": "2026-12-11",
+     "n": 1,
+     "f": 0,
+     "ms": 2119
+    }
+   ]
+  },
+  {
+   "id": "tales-of-ernas",
+   "name": "Tales of Ernas",
+   "description": "toe.arkandia.com.br",
+   "up": true,
+   "since": "2026-12-11T01:17:00.965Z",
+   "lastCheck": "2026-12-11T01:17:00.965Z",
+   "status": 200,
+   "ms": 2066,
+   "error": null,
+   "issue": null,
+   "days": [
+    {
+     "d": "2026-12-11",
+     "n": 1,
+     "f": 0,
+     "ms": 2066
     }
    ]
   }
