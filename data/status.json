@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T23:30:24.911Z",
+ "updatedAt": "2026-12-20T02:19:14.278Z",
  "services": [
   {
    "id": "portal",
@@ -7,9 +7,9 @@
    "description": "arkandia.com.br",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-19T23:30:24.911Z",
+   "lastCheck": "2026-12-20T02:19:14.278Z",
    "status": 200,
-   "ms": 1326,
+   "ms": 1005,
    "error": null,
    "issue": null,
    "days": [
@@ -114,6 +114,12 @@
      "n": 6,
      "f": 0,
      "ms": 6397
+    },
+    {
+     "d": "2026-12-20",
+     "n": 1,
+     "f": 0,
+     "ms": 1005
     }
    ]
   },
@@ -123,9 +129,9 @@
    "description": "Login e cadastro",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-19T23:30:24.911Z",
+   "lastCheck": "2026-12-20T02:19:14.278Z",
    "status": 200,
-   "ms": 1014,
+   "ms": 803,
    "error": null,
    "issue": null,
    "days": [
@@ -230,6 +236,12 @@
      "n": 6,
      "f": 0,
      "ms": 4940
+    },
+    {
+     "d": "2026-12-20",
+     "n": 1,
+     "f": 0,
+     "ms": 803
     }
    ]
   },
@@ -239,9 +251,9 @@
    "description": "account.arkandia.com.br",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-19T23:30:24.911Z",
+   "lastCheck": "2026-12-20T02:19:14.278Z",
    "status": 307,
-   "ms": 958,
+   "ms": 967,
    "error": null,
    "issue": null,
    "days": [
@@ -346,6 +358,12 @@
      "n": 6,
      "f": 0,
      "ms": 5695
+    },
+    {
+     "d": "2026-12-20",
+     "n": 1,
+     "f": 0,
+     "ms": 967
     }
    ]
   },
@@ -355,9 +373,9 @@
    "description": "Pagamentos",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-19T23:30:24.911Z",
+   "lastCheck": "2026-12-20T02:19:14.278Z",
    "status": 200,
-   "ms": 1007,
+   "ms": 955,
    "error": null,
    "issue": null,
    "days": [
@@ -462,6 +480,12 @@
      "n": 6,
      "f": 0,
      "ms": 5351
+    },
+    {
+     "d": "2026-12-20",
+     "n": 1,
+     "f": 0,
+     "ms": 955
     }
    ]
   },
@@ -471,9 +495,9 @@
    "description": "Integração com os jogos",
    "up": true,
    "since": "2026-12-02T15:22:26.116Z",
-   "lastCheck": "2026-12-19T23:30:24.911Z",
+   "lastCheck": "2026-12-20T02:19:14.278Z",
    "status": 200,
-   "ms": 1010,
+   "ms": 1099,
    "error": null,
    "issue": null,
    "days": [
@@ -578,6 +602,12 @@
      "n": 6,
      "f": 0,
      "ms": 5794
+    },
+    {
+     "d": "2026-12-20",
+     "n": 1,
+     "f": 0,
+     "ms": 1099
     }
    ]
   },
@@ -587,9 +617,9 @@
    "description": "toe.arkandia.com.br",
    "up": true,
    "since": "2026-12-11T01:17:00.965Z",
-   "lastCheck": "2026-12-19T23:30:24.911Z",
+   "lastCheck": "2026-12-20T02:19:14.278Z",
    "status": 200,
-   "ms": 988,
+   "ms": 1121,
    "error": null,
    "issue": null,
    "days": [
@@ -646,6 +676,12 @@
      "n": 6,
      "f": 0,
      "ms": 5796
+    },
+    {
+     "d": "2026-12-20",
+     "n": 1,
+     "f": 0,
+     "ms": 1121
     }
    ]
   }
